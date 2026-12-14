@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ELEC-1054 Final Review Quiz</title>
+<meta name="claude:search" content="A multiple-choice quiz for ELEC-1054 Foundational Electrical Theory 1 final review. Choose theory-only or theory plus calculation questions, and 20, 30 or 50 shuffled questions. Instant feedback and a score summary.">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--card:#f3f4f6;--acc:#2f5bd8;--ok:#1d8a4a;--bad:#c93a3a;--bd:#d4d7dd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171c;--fg:#eceef2;--mut:#9aa1ad;--card:#222630;--acc:#6e93ff;--ok:#4cc27c;--bad:#ff7a7a;--bd:#363b47}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:18px}
+h1{font-size:22px;margin:0 0 4px}.mut{color:var(--mut);font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 18px}
+button{font:inherit;color:var(--fg);background:var(--card);border:2px solid var(--bd);border-radius:10px;padding:12px 14px;cursor:pointer;text-align:left}
+.row button{flex:1;text-align:center}button.sel{border-color:var(--acc);background:var(--bg)}
+.go{background:var(--acc);color:#fff;border-color:var(--acc);width:100%;text-align:center;font-weight:600}
+.opt{display:block;width:100%;margin:8px 0}.opt.ok{border-color:var(--ok)}.opt.bad{border-color:var(--bad)}
+.bar{height:6px;background:var(--card);border-radius:3px;margin:10px 0}.bar i{display:block;height:100%;background:var(--acc);border-radius:3px}
+.q{font-size:18px;font-weight:600;margin:14px 0}.tag{font-size:12px;color:var(--acc);font-weight:600}
+.ex{background:var(--card);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:15px}
+.big{font-size:44px;font-weight:700;margin:10px 0}.rev{border-top:1px solid var(--bd);padding:10px 0;font-size:15px}
+</style></head><body><main id="app"></main>
+<script>
+// [type, question, [correct, ...wrong], explanation]  (t = theory, c = calculation)
+const Q=[
+["t","Work is only done when ____.",["There has been a measurable change due to an applied force","You’ve worked 8 hours","Energy is applied to an object","Forces exist"]],
+["t","Which is a unit of mechanical energy?",["Foot-pounds","British thermal units","Horsepower","Donkey strides"]],
+["t","Which is a unit of thermal energy?",["Calories","Foot-pounds","Horsepower","Belgian thermal units"]],
+["t","Which is NOT a unit of electrical energy?",["Watts","Watt-seconds","Watt-hours","Kilowatt-hours"],"Watts measure power, not energy."],
+["t","Which is a unit of electrical power?",["Watts","Watt-seconds","Watt-hours","Kilowatt-hours"]],
+["t","Which is a unit of mechanical power?",["Horsepower","BTU/sec","Foot-pounds","Donkey strides"]],
+["t","Which is a unit of thermal power?",["BTU/sec","Foot-pounds","Horsepower","Donkey strides"]],
+["t","How many Joules equal one BTU?",["1,055 J","1.356 J","4.19 J","3,600,000 J"]],
+["t","How many Joules equal one Calorie?",["4.19 J","1.356 J","1,055 J","3,600,000 J"]],
+["t","How many Joules equal one foot-pound?",["1.356 J","4.19 J","1,055 J","3,600,000 J"]],
+["t","How many Joules equal one kilowatt-hour?",["3,600,000 J","1.356 J","4.19 J","1,055 J"]],
+["t","Left-hand rule, straight conductor: the thumb shows ____ and the curled fingers show ____.",["current flow; the magnetic field","the magnetic field; current flow","nothing; never put your hand near a conductor","the voltage; the resistance"]],
+["t","Left-hand rule for a coil: the thumb and fingers represent?",["Thumb: north pole; fingers: current direction","Thumb: current direction; fingers: north pole","Thumb: south pole; fingers: voltage","Thumb: voltage; fingers: south pole"]],
+["t","The law of magnetism states:",["Like poles repel, unlike poles attract","Like poles attract, unlike poles repel","Electrons can never leave a magnetic field","Magnetism follows no law"]],
+["t","All magnetism is due to:",["Electron motion","Magic","Mr. Magneto","It is inexplicable"]],
+["t","Permeability refers to:",["The ability of a material to be magnetized","The concentration of lines of flux within a certain area","A material that has reached its maximum magnetic strength","The ability of a material to block magnetic flux"],"Permeability is the ability of a material to be magnetized."],
+["t","Lines of flux:",["Enter the South pole of a magnet and exit the North pole","Enter the North pole of a magnet and exit the South pole","Enter and exit either magnetic pole","Enter either pole and never exit"]],
+["t","Three ways to increase the strength of a coil’s magnetic field:",["Add a core, add more turns, increase the current","Add a core, add more turns, decrease the current","Add a core, fewer turns, increase the current","Remove the core, fewer turns, increase the current"]],
+["t","What are magnetic domains?",["Regions where electron spins align","Areas where atoms repel each other","Magnetic flux lines in conductors","Areas where magnetism is weakest"]],
+["t","State of the domains in an unmagnetized material?",["Randomly oriented","Fully aligned","Rotating continuously","Moving in opposite directions"]],
+["t","When current flows through a conductor:",["Circular lines of flux develop around it","It reaches saturation almost immediately","It becomes a permanent magnet","Residual magnetism is pushed out the other end"]],
+["t","Of the three basic classes of magnetic materials, ____ materials are most easily magnetized.",["Ferromagnetic","Paramagnetic","Diamagnetic","Megamagnetic"]],
+["t","Which method can demagnetize a magnet?",["Heating it excessively","Freezing it","Placing it in a vacuum","Painting it"]],
+["t","Specific resistance of copper at 20°C?",["10.4 Ω/mil-foot","17.1 Ω/mil-foot","20.8 Ω/mil-foot","What’s a mil-foot?"]],
+["t","Specific resistance of aluminum at 20°C?",["17.1 Ω/mil-foot","10.4 Ω/mil-foot","20.8 Ω/mil-foot","What’s a mil-foot?"]],
+["t","The four factors that determine conductor resistance:",["Size (area), length, material, temperature","Size, length, voltage, temperature","Size, length, current, temperature","Size, length, insulator type, temperature"]],
+["t","Which formula gives the size (area) of a conductor?",["A = (k × L) / R","R = (k × L) / A","L = (R × A) / k","k = (R × A) / L"]],
+["t","Which formula gives the length of a conductor?",["L = (R × A) / k","R = (k × L) / A","A = (k × L) / R","k = (R × A) / L"]],
+["t","Which formula identifies the material of a conductor?",["k = (R × A) / L","R = (k × L) / A","A = (k × L) / R","L = (R × A) / k"]],
+["t","Effect of a temperature increase on a copper conductor’s resistance?",["Resistance increases","Resistance decreases","No change","Resistance drops to zero"]],
+["t","Effect of a temperature decrease on an aluminum conductor’s resistance?",["Resistance decreases","Resistance increases","No change","Resistance doubles"]],
+["t","Batteries consist mainly of:",["An electrolyte and two electrodes of dissimilar metals","Water, an insulator and a conductor","An electrolyte, a magnet and a frog","Acid, a resistor and a wire"]],
+["t","Cells in parallel can deliver more:",["Ampere-hours","Voltage","Resistance","Oxidization"]],
+["t","Primary cells:",["Cannot be recharged","Can be recharged","Can sometimes be recharged if electrolyte is topped up","Can only be recharged once"]],
+["t","Precaution when connecting batteries in parallel?",["Same voltage and proper polarity","Positive terminal to negative terminal","Conductors must be the same length","Cells must be the same physical size"]],
+["t","Secondary cells:",["Are rechargeable","Are not rechargeable","Can sometimes be recharged if electrolyte is topped up","Can never be discharged"]],
+["c","A DC motor on 60 V draws 5 A at 83% efficiency. Output in horsepower?",["0.334 hp","249 hp","361.45 hp","0.484 hp"],"60 × 5 × 0.83 = 249 W; 249 ÷ 746 = 0.334 hp"],
+["c","A DC motor has 12.5 hp output and 10.6 kW input. Efficiency?",["88%","77%","99%","101%"],"12.5 × 746 = 9,325 W; 9,325 ÷ 10,600 = 88%"],
+["c","Can a DC motor on 240 V drawing 30 A produce 10 hp?",["No, it can’t","Yes, it can","Impossible to know","None of your business"],"Input = 7,200 W. 10 hp = 7,460 W, which is more than the input."],
+["c","Time for a 14 kW element to heat a 42-gallon tank from 42°F to 187°F?",["76.5 minutes","36.7 minutes","89.4 minutes","114.2 minutes"],"42 × 10 lb × 145°F = 60,900 BTU; × 1055 = 64.2 MJ; ÷ 14,000 W = 4,590 s = 76.5 min"],
+["c","A 14 kW element runs 2 h/day at $0.26/kWh. Cost for 30 days?",["$218.40","$21.84","$82.14","$182.40"],"14 kW × 2 h × 30 = 840 kWh × $0.26 = $218.40"],
+["c","1 hp = 550 ft-lb/s. Time for a 4 hp hoist to raise 4,950 lb by 100 ft?",["3 min 45 sec","7 min 30 sec","15 minutes","30 minutes"],"Work = 495,000 ft-lb; power = 2,200 ft-lb/s; 225 s = 3 min 45 s"],
+["c","Energy to heat 7 kg of water from 20°C to 100°C?",["2.35 MJ","2.35 kJ","560 kJ","560 MJ"],"7000 g × 80°C × 4.19 J = 2.35 MJ"],
+["c","A 120 V circuit load draws 9.75 A; max voltage drop is 3.6 V. Maximum conductor resistance?",["0.369 Ω","1 Ω","0.667 Ω","0.5 Ω"],"R = V drop ÷ I = 3.6 ÷ 9.75 = 0.369 Ω"],
+["c","Copper conductors, 4,110 cmil, 0.369 Ω. Total length?",["146 feet","46 feet","100 feet","246 feet"],"L = RA/k = (0.369 × 4110) ÷ 10.4 = 146 ft"],
+["c","A diameter of 1.5 inches equals how many mils?",["1,500 mils","1.5 mils","15 mils","150 mils"],"1 inch = 1000 mils"],
+["c","A diameter of 3/4 inch equals how many mils?",["750 mils","250 mils","500 mils","340 mils"],"0.75 × 1000 = 750"],
+["c","A conductor has a diameter of 750 mils. Cross-sectional area?",["562,500 cmil","1,500 cmil","441,787.5 cmil","752,500 cmil"],"cmil = d² = 750²"],
+["c","A conductor has a diameter of 3/8″. Cross-sectional area?",["110,446.875 mils²","375 mils²","140,625 mils²","383,830 mils²"],"375 mils; 0.7854 × 375² (square mils)"],
+["c","A copper conductor 420 ft long has 8 mΩ at 20°C. Its size?",["546 kcmil","546 cmil","5460 cmil","5460 kcmil"],"A = kL/R = (10.4 × 420) ÷ 0.008 = 546,000 cmil"],
+["c","Aluminum conductor: 67.5 mΩ at 20°C. New resistance at −27°C (α = 0.004)?",["0.05481 Ω","−0.01269 Ω","0.06939 Ω","0.08019 Ω"],"0.0675 × [1 + 0.004(−47)] = 0.05481 Ω"],
+["c","Three batteries (9 V, 6 V, 3 V) in series aiding. Total voltage?",["18 V","9 V","6 V","3 V"]],
+["c","A 12 V and a 5 V battery in series opposing. Resulting voltage?",["7 V","17 V","12 V","5 V"]],
+["c","Six 1.5 V batteries in parallel. Resulting voltage?",["1.5 V","3 V","6 V","9 V"],"Parallel keeps the same voltage."],
+["c","A device needs 12 V and 4 A. Batteries are 4 V, 2 A. How many in series for the voltage?",["3","2","4","6"],"12 ÷ 4 = 3"],
+["c","Same device: how many parallel branches to supply 4 A?",["2","1","3","4"],"4 A ÷ 2 A = 2"],
+["t","1 inch equals how many mils?",["1,000 mils","100 mils","10,000 mils","12 mils"]],
+["t","1 square inch equals how many square mils?",["1,000,000 mils²","1,000 mils²","100,000 mils²","10,000 mils²"]],
+["t","1 circular mil equals how many square mils?",["0.7854 mils²","3.1416 mils²","1 mils²","0.5 mils²"]],
+["t","The circular mil area of a round conductor is found by:",["Squaring the diameter in mils","Squaring the radius in mils","Doubling the diameter in mils","Multiplying the diameter in inches by 1,000"]],
+["t","Which equation gives conductor resistance?",["R = (k × L) / A","R = (k × A) / L","R = (L × A) / k","R = k × L × A"]],
+["t","Which equation gives the change in resistance due to temperature?",["ΔR = R₀ × α × Δt","ΔR = R₀ ÷ (α × Δt)","ΔR = (α × Δt) ÷ R₀","ΔR = R₀ + α + Δt"]],
+["t","Rearranged for the change in temperature (Δt):",["Δt = ΔR / (R₀ × α)","Δt = ΔR × R₀ × α","Δt = (R₀ × α) / ΔR","Δt = R₀ / (ΔR × α)"]],
+["t","Rearranged for the original resistance (R₀):",["R₀ = ΔR / (α × Δt)","R₀ = ΔR × α × Δt","R₀ = (α × Δt) / ΔR","R₀ = ΔR + α × Δt"]],
+["t","To do work, an equal amount of ____ is required.",["energy","power","force","voltage"]],
+["t","Mechanical work is calculated as:",["Work = force × distance","Work = force ÷ distance","Work = force × time","Work = distance ÷ time"]],
+["t","In the imperial mechanical work equation, work is measured in:",["Foot-pounds (force in lb, distance in ft)","Joules (force in kg, distance in m)","Pound-seconds","Foot-seconds"]],
+["t","In the metric thermal energy equation, mass and temperature change are measured in:",["Grams and °C","Kilograms and °F","Pounds and °F","Grams and °F"]],
+["t","In the imperial thermal energy equation, weight and temperature change are measured in:",["Pounds and °F","Grams and °C","Kilograms and °C","Pounds and °C"]],
+["t","The electrical energy equation E = P × t gives Joules when units are:",["Watts and seconds","Kilowatts and hours","Watts and hours","Joules and seconds"]],
+["t","Electrical energy is commonly measured in:",["Kilowatt-hours","Watts","Joules per second","Horsepower"]],
+["t","Power is the rate at which:",["Work is done or energy is used","Force is applied","Distance is covered","Voltage is produced"]],
+["t","Rearranging P = E / t to solve for time:",["t = E / P","t = E × P","t = P / E","t = P − E"]],
+["t","1 horsepower equals:",["746 W","550 W","1,055 W","4.19 W"]],
+["t","1 BTU/sec equals:",["1,055 W","1.356 W","4.19 W","746 W"]],
+["t","1 cal/sec equals:",["4.19 W","1.356 W","1,055 W","746 W"]],
+["t","1 ft-lb/sec equals:",["1.356 W","4.19 W","1,055 W","550 W"]],
+["t","1 joule per second equals:",["1 watt","1 watt-hour","1 horsepower","1 BTU"]],
+["t","Electric motors convert ____ energy into ____ energy.",["electrical; mechanical","mechanical; electrical","thermal; electrical","electrical; thermal"]],
+["t","Which is the efficiency equation?",["Efficiency = (output power / input power) × 100%","Efficiency = (input power / output power) × 100%","Efficiency = output power × input power","Efficiency = output power − input power"]],
+["t","Rearranged, a motor’s output power equals:",["Efficiency × input power","Input power ÷ efficiency","Efficiency ÷ input power","Input power − efficiency"]],
+["t","Rearranged, a motor’s input power equals:",["Output power ÷ efficiency","Output power × efficiency","Efficiency ÷ output power","Output power − efficiency"]],
+["t","A motor’s output power comes from its ____ rating; its input power from its current draw and supply ____.",["horsepower; voltage","voltage; horsepower","efficiency; current","resistance; frequency"]],
+["t","Efficiency can never exceed:",["100%","90%","75%","200%"]],
+["t","Which is the electrical energy cost equation?",["Cost = energy used (kWh) × rate","Cost = energy used ÷ rate","Cost = rate ÷ energy used","Cost = energy used + rate"]],
+["t","Rearranged, the energy used equals:",["Cost ÷ rate","Cost × rate","Rate ÷ cost","Cost − rate"]],
+["t","Rearranged, the rate equals:",["Cost ÷ energy used","Cost × energy used","Energy used ÷ cost","Cost − energy used"]],
+["c","Convert 5 hp to watts.",["3,730 W","3,000 W","2,750 W","5,275 W"],"5 × 746 = 3,730 W"],
+["c","A 2 kW heater runs 3 hours at $0.19/kWh. What does it cost?",["$1.14","$0.57","$6.00","$11.40"],"2 × 3 = 6 kWh; 6 × $0.19 = $1.14"],
+["c","A motor delivers 2 hp output and draws 2,000 W. Efficiency?",["74.6%","93.3%","25%","100%"],"2 × 746 = 1,492 W; 1,492 ÷ 2,000 = 74.6%"]
+];
+const H=["Input power = V × I. Multiply by the efficiency, then divide by 746 W per hp.","Convert output hp to watts (× 746). Efficiency = output ÷ input.","Input watts = V × I. Compare with 10 hp × 746. Output can’t exceed input.","Energy = pounds of water × °F rise × BTU per lb·°F. Convert to J (× 1055), then time = energy ÷ power. Imperial gallon = 10 lb.","kWh = kW × hours × days. Then multiply by the rate.","Work = weight × height (ft-lb). Power = hp × 550. Time = work ÷ power.","Energy = mass in grams × temperature rise × 4.19 J per g·°C.","The voltage drop occurs on the conductors, so use R = V drop ÷ I (not 120 V).","Rearrange R = kL/A to L = RA/k. Copper k = 10.4.","1 inch = 1000 mils.","Convert the fraction to a decimal, then × 1000 mils.","Circular mils = diameter in mils, squared.","Convert to mils first. Area in square mils = 0.7854 × d².","A = kL/R. Convert mΩ to Ω first. Copper k = 10.4. Answer in cmil, then convert to kcmil.","R₂ = R₁[1 + α(T₂ − T₁)], α = 0.004 for aluminum. Watch the sign of the temperature change.","Series aiding: add the voltages.","Series opposing: subtract the smaller voltage from the larger.","In parallel, the voltage stays the same as one battery.","Required voltage ÷ voltage of one battery.","Required current ÷ current of one branch.","1 hp = 746 W. Multiply.","Energy (kWh) = kW × hours. Then multiply by the rate.","Convert output hp to watts (× 746), then efficiency = output ÷ input."];let hk=0;Q.forEach(q=>{if(q[0]=="c")q.hint=H[hk++]});
+const $=id=>document.getElementById(id),app=$("app");
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let mode="mix",n=20,list=[],i=0,score=0,wrong=[],done=false;
+function setup(){
+ app.innerHTML=`<h1>ELEC-1054 Final Review Quiz</h1><div class="mut">Work, energy, power, magnetism, resistivity and batteries.</div>
+ <p><b>Question type</b></p><div class="row"><button data-m="theory" class="${mode=="theory"?"sel":""}">Theory only<br><span class="mut">${Q.filter(q=>q[0]=="t").length} available</span></button><button data-m="mix" class="${mode=="mix"?"sel":""}">Theory + calculations<br><span class="mut">${Q.length} available</span></button></div>
+ <p><b>Number of questions</b></p><div class="row">${[20,30,50].map(k=>`<button data-n="${k}" class="${n==k?"sel":""}">${k}</button>`).join("")}</div>
+ <p class="mut">Questions and answers are shuffled each time. If fewer are available, you get all of them.</p><button class="go" id="start">Start quiz</button>`;
+ app.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mode=b.dataset.m;setup()});
+ app.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{n=+b.dataset.n;setup()});
+ $("start").onclick=()=>{list=sh(Q.filter(q=>mode=="mix"||q[0]=="t")).slice(0,n).map(q=>({q,o:sh(q[2])}));i=0;score=0;wrong=[];show()};
+}
+function show(){
+ if(i>=list.length)return fin();
+ const {q,o}=list[i];done=false;
+ app.innerHTML=`<div class="mut">Question ${i+1} of ${list.length} · Score ${score}</div><div class="bar"><i style="width:${i/list.length*100}%"></i></div>
+ <div class="tag">${q[0]=="t"?"THEORY":"CALCULATION"}</div><div class="q">${q[1]}</div><div class="mut">Choose the best answer.</div>${q[0]=="c"?'<button id="hb" style="margin:10px 0">💡 Show hint</button><div id="hint" class="ex" hidden></div>':""}<div id="opts"></div><div id="fb"></div>`;
+ if($("hb"))$("hb").onclick=()=>{$("hint").textContent=q.hint;$("hint").hidden=false;$("hb").hidden=true};
+ o.forEach(t=>{const b=document.createElement("button");b.className="opt";b.textContent=t;b.onclick=()=>pick(b,t);$("opts").appendChild(b)});
+}
+function pick(b,t){
+ if(done)return;done=true;const {q}=list[i],ok=t===q[2][0];
+ if(ok)score++;else wrong.push({q:q[1],a:q[2][0],y:t});
+ b.classList.add(ok?"ok":"bad");
+ [...$("opts").children].forEach(x=>{if(x.textContent===q[2][0])x.classList.add("ok")});
+ $("fb").innerHTML=`<div class="ex"><b>${ok?"Correct.":"Not quite."}</b>${q[3]?" "+q[3]:""}</div><button class="go" id="nx">${i+1<list.length?"Next":"See results"}</button>`;
+ $("nx").onclick=()=>{i++;show()};
+}
+function fin(){
+ const p=Math.round(score/list.length*100);
+ app.innerHTML=`<h1>Results</h1><div class="big">${score} / ${list.length} (${p}%)</div>
+ ${wrong.length?`<p><b>Review your mistakes</b></p>`+wrong.map(w=>`<div class="rev">${w.q}<br><span style="color:var(--bad)">You: ${w.y}</span><br><span style="color:var(--ok)">Answer: ${w.a}</span></div>`).join(""):"<p>Perfect score!</p>"}
+ <p><button class="go" id="again">Try again</button></p>`;
+ $("again").onclick=setup;
+}
+setup();
+</script></body></html>
